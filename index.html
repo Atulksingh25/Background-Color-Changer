@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Background Color Changer</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: sans-serif;
+      transition: background 0.5s;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="colorName">Background: #ffffff</h2>
+  <button id="changeColor">Change Color</button>
+
+  <script>
+    const colorText = document.getElementById('colorName');
+    const btn = document.getElementById('changeColor');
+
+    btn.addEventListener('click', () => {
+      // random hex color banana
+      const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+      document.body.style.backgroundColor = randomColor;
+      colorText.textContent = `Background: ${randomColor}`;
+    });
+  </script>
+</body>
+</html>
